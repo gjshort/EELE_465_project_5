@@ -275,7 +275,7 @@ However, there are always tradeoffs. If the code fragment has differences each t
 
 ### Autoformatting code
 
-CCS has a clangd extension installed by default that can format code. A `.clang-format` file is included in your repositories that is configured for my preferences. You can change the files to match your preferences.
+CCS has a clangd extension installed by default that can format code. A `.clang-format` file is included in your repositories that is configured for my preferences. You can change the file to match your preferences.
 
 You may format your code in CSS by running "Format document" or "Format selection" (ctrl+shift+p, then type format).
 
