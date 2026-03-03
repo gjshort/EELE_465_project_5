@@ -180,6 +180,6 @@
         </cconfiguration>
     </storageModule>
     <storageModule moduleId="cdtBuildSystem" version="4.0.0">
-        <project id="project4.com.ti.ccstudio.buildDefinitions.MSP430.ProjectType.1129261240" name="MSP430" projectType="com.ti.ccstudio.buildDefinitions.MSP430.ProjectType"/>
+        <project id="project5.com.ti.ccstudio.buildDefinitions.MSP430.ProjectType.1129261240" name="MSP430" projectType="com.ti.ccstudio.buildDefinitions.MSP430.ProjectType"/>
     </storageModule>
 </cproject>
