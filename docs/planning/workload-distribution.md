@@ -20,9 +20,19 @@ Requirements:
 **Gabe Story**
 
 <!-- Short description of subsystems / modules that this partner is primarily responsible for. -->
+I will work on general LCD functionality and the drivers to process LCD instructions.
 
+- Displaying all characters from the character ROM table
+- Print to all segments of the LCD
+
+- Cursor functionality
+- Clearing LCD
+- Print a custom character
 <!-- List of requirements that this partner is primarily responsible for -->
 Requirements:
 
+- 1 - 2
+- 3 - 7
+    - 7.1
 -
 -
