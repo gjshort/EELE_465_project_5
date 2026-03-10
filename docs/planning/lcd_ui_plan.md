@@ -1,32 +1,37 @@
 # LCD UI Plan
 
 ## LCD Screen UI Format
- -------------------------------
-| $Pattern$                     |
-| Period = $xx.xx$ s            |
-| $xx.x$ ^C            N = $xx$ |
-| $HH:MM:SS mm/dd/yy$           |
- -------------------------------
+
+$Pattern$                     
+Period = $xx.xx$ s            
+$xx.x$ ^C            N = $xx$ 
+$HH:MM:SS mm/dd/yy$           
 
 ## lcd_sys_status UI
 
 ### Field Offset Addresses
 
+```c
 static const uint PATTERN_OFFSET;
 static const uint PERIOD_OFFSET;
 static const uint TEMPERATURE_OFFSET;
 static const uint WINDOW_OFFSET;
 static const uint TIME_DATE_OFFSET;
+```
 
 ### Hardcoded UI Formatting
 
+```c
 static const char* period_str = "Period = ";
 static const char* seconds_str = " s";
 static const char* degrees_str = " ^C";
 static const char* window_num_str = "N = ";
+```
 
 ### Preset Messages
+```c
 static const char patterns_names[][] = {"Toggle", "Up Counter", "In and Out", "Down counter", "Rotate Left", "Fill Right"}
+```
 
 ### Functions
 
