@@ -1,14 +1,14 @@
 {
-  "uuid": "a002dde550d9e75e9ddce03fca493133",
-  "path": "Offline/Project5%20Circuit%20Diagrams",
-  "name": "Project5 Circuit Diagrams",
+  "uuid": "251731e0cfe2cff1cac278c7152ef693",
+  "path": "Offline/Project5%20Circuit%20Diagrams_1.1",
+  "name": "Project5 Circuit Diagrams_1.1",
   "content": "",
-  "created_at": "2026-03-10 11:30:19",
-  "updated_at": "2026-03-10 11:30:19",
+  "created_at": "2026-03-10 12:06:39",
+  "updated_at": "2026-03-10 12:06:39",
   "stick": "",
   "documents": [
     {
-      "uuid": "afac9326e8c7508a025dc7bed4183b6b",
+      "uuid": "b646d2cf590bf0eda252cd450f308ae9",
       "title": "Schematic_1",
       "description": "",
       "docType": "1",
@@ -17,21 +17,21 @@
       "components": {
         "21cc672e40a74ed1876902a4d8739694": 1,
         "dead4670e6554000bc2d80b83ca864a3": 1,
-        "b0248eb51e084227889f2cb84eab79c4": 15,
+        "b0248eb51e084227889f2cb84eab79c4": 14,
         "d34223bbad2b4976b0a36cf3759422f2": 1,
         "24eeb2ceca08480b92b847b6a310acda": 3,
         "4f51cb20a5ce4eec892bb0af34d52f48": 1,
         "3ec77201bbcd4ecd8722658d581a4e60": 1,
         "b1715cbdd6f0417aa9889f56cad945a9": 1,
         "cf6eca9c9efe444882712b3d5cec1885": 1,
-        "5c1036b53a4146e4841df4ed0a9de8f0": 4,
+        "5c1036b53a4146e4841df4ed0a9de8f0": 3,
         "a7a0e276dadd4f8097422d2afc2e1b9c": 1,
         "e0119c5dfc42445b816c9382103f09d5": 1,
         "d1530cf36ab94606a4525088f3fb9ecf": 1,
-        "398ae2b2a5214edb97ad99fdd60fc43b": 1,
         "5ba58d13193a4892ad6408791ad0b248": 1,
         "3c50a461b8dc4a55903c3e70b8047c68": 1,
-        "3f1eddb3d4d145aaa844f5b3c669afdd": 1
+        "3f1eddb3d4d145aaa844f5b3c669afdd": 1,
+        "398ae2b2a5214edb97ad99fdd60fc43b": 1
       },
       "BOM": [
         [
@@ -138,7 +138,7 @@
           }
         ],
         [
-          "Mode Change",
+          "Reset",
           1,
           "KEY-SMD_2P-L6.2-W3.6-LS8.0",
           "KEY2",
@@ -154,18 +154,6 @@
           1,
           "KEY-SMD_2P-L6.2-W3.6-LS8.0",
           "KEY3",
-          {
-            "Manufacturer Part": "K2-1107ST-A4SW-06",
-            "Manufacturer": "",
-            "Supplier": "LCSC",
-            "Supplier Part": "C118141"
-          }
-        ],
-        [
-          "Reset",
-          1,
-          "KEY-SMD_2P-L6.2-W3.6-LS8.0",
-          "KEY4",
           {
             "Manufacturer Part": "K2-1107ST-A4SW-06",
             "Manufacturer": "",
@@ -259,9 +247,9 @@
         ],
         [
           "10k",
-          4,
+          3,
           "R0603",
-          "R11,R12,R13,R14",
+          "R12,R13,R14",
           {
             "Manufacturer Part": "",
             "Manufacturer": "",
@@ -306,18 +294,6 @@
           }
         ],
         [
-          "LMT87LPM",
-          1,
-          "TO-92-3_L4.8-W3.7-P2.60-L",
-          "U2",
-          {
-            "Manufacturer Part": "LMT87LPM",
-            "Manufacturer": "TI(德州仪器)",
-            "Supplier": "LCSC",
-            "Supplier Part": "C2861759"
-          }
-        ],
-        [
           "SN74LS08N",
           1,
           "PDIP-14_L19.3-W6.4-P2.54-LS7.9-BL-1",
@@ -327,6 +303,18 @@
             "Manufacturer": "TI(德州仪器)",
             "Supplier": "LCSC",
             "Supplier Part": "C2869595"
+          }
+        ],
+        [
+          "LMT87LPM",
+          1,
+          "TO-92-3_L4.8-W3.7-P2.60-L",
+          "U4",
+          {
+            "Manufacturer Part": "LMT87LPM",
+            "Manufacturer": "TI(德州仪器)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C2861759"
           }
         ],
         [
@@ -342,16 +330,16 @@
           }
         ]
       ],
-      "updateTime": 1773163819,
-      "createTime": 1773163819,
+      "updateTime": 1773165999,
+      "createTime": 1773165999,
       "histories": [],
-      "created_at": "2026-03-10 11:30:19",
-      "updated_at": "2026-03-10 11:30:19"
+      "created_at": "2026-03-10 12:06:39",
+      "updated_at": "2026-03-10 12:06:39"
     }
   ],
   "sort": [],
-  "title": "Project5 Circuit Diagrams",
-  "foldername": "Project5 Circuit Diagrams",
-  "schfilename": "Project5 Circuit Diagrams.json",
-  "schfilemtime": 1773163819662
+  "title": "Project5 Circuit Diagrams_1.1",
+  "foldername": "Project5 Circuit Diagrams_1.1",
+  "schfilename": "Project5 Circuit Diagrams_1.1.json",
+  "schfilemtime": 1773165999726
 }
