@@ -1,0 +1,357 @@
+{
+  "uuid": "a002dde550d9e75e9ddce03fca493133",
+  "path": "Offline/Project5%20Circuit%20Diagrams",
+  "name": "Project5 Circuit Diagrams",
+  "content": "",
+  "created_at": "2026-03-10 11:30:19",
+  "updated_at": "2026-03-10 11:30:19",
+  "stick": "",
+  "documents": [
+    {
+      "uuid": "afac9326e8c7508a025dc7bed4183b6b",
+      "title": "Schematic_1",
+      "description": "",
+      "docType": "1",
+      "master": "",
+      "thumb": "/images/thumb-default.png",
+      "components": {
+        "21cc672e40a74ed1876902a4d8739694": 1,
+        "dead4670e6554000bc2d80b83ca864a3": 1,
+        "b0248eb51e084227889f2cb84eab79c4": 15,
+        "d34223bbad2b4976b0a36cf3759422f2": 1,
+        "24eeb2ceca08480b92b847b6a310acda": 3,
+        "4f51cb20a5ce4eec892bb0af34d52f48": 1,
+        "3ec77201bbcd4ecd8722658d581a4e60": 1,
+        "b1715cbdd6f0417aa9889f56cad945a9": 1,
+        "cf6eca9c9efe444882712b3d5cec1885": 1,
+        "5c1036b53a4146e4841df4ed0a9de8f0": 4,
+        "a7a0e276dadd4f8097422d2afc2e1b9c": 1,
+        "e0119c5dfc42445b816c9382103f09d5": 1,
+        "d1530cf36ab94606a4525088f3fb9ecf": 1,
+        "398ae2b2a5214edb97ad99fdd60fc43b": 1,
+        "5ba58d13193a4892ad6408791ad0b248": 1,
+        "3c50a461b8dc4a55903c3e70b8047c68": 1,
+        "3f1eddb3d4d145aaa844f5b3c669afdd": 1
+      },
+      "BOM": [
+        [
+          "Value",
+          "Quantity",
+          "Package",
+          "Components",
+          "CustomPara"
+        ],
+        [
+          "CR2032",
+          1,
+          "BAT-TH_CH25-2032LF",
+          "3V",
+          {
+            "Manufacturer Part": "CH25-2032LF",
+            "Manufacturer": "Multicomp",
+            "Supplier": "LCSC",
+            "Supplier Part": "C22446975"
+          }
+        ],
+        [
+          "KWL-R1230CDUGB",
+          1,
+          "LED-SEG-TH_L30.4-W10.1-P2.54-S7.42-BL",
+          "12",
+          {
+            "Manufacturer Part": "KWL-R1230CDUGB",
+            "Manufacturer": "null",
+            "Supplier": "LCSC",
+            "Supplier Part": "C9900114020"
+          }
+        ],
+        [
+          "6 pF",
+          2,
+          "C0603",
+          "C1,C2",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "10 uF",
+          1,
+          "CASE-A_3216",
+          "C3",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "0.1 uF",
+          1,
+          "C0603",
+          "C4",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "HDR-F-2.54_1x2",
+          1,
+          "HDR-F-2.54_1X2",
+          "CMD-LINE",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": "C49661"
+          }
+        ],
+        [
+          "MCP4801-E/P",
+          1,
+          "PDIP-8_L9.6-W6.4-P2.54-LS7.9-BL",
+          "DAC",
+          {
+            "Manufacturer Part": "MCP4801-E/P",
+            "Manufacturer": "MICROCHIP(美国微芯)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C640385"
+          }
+        ],
+        [
+          "Pat. Change",
+          1,
+          "KEY-SMD_2P-L6.2-W3.6-LS8.0",
+          "KEY1",
+          {
+            "Manufacturer Part": "K2-1107ST-A4SW-06",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": "C118141"
+          }
+        ],
+        [
+          "Mode Change",
+          1,
+          "KEY-SMD_2P-L6.2-W3.6-LS8.0",
+          "KEY2",
+          {
+            "Manufacturer Part": "K2-1107ST-A4SW-06",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": "C118141"
+          }
+        ],
+        [
+          "Color Change",
+          1,
+          "KEY-SMD_2P-L6.2-W3.6-LS8.0",
+          "KEY3",
+          {
+            "Manufacturer Part": "K2-1107ST-A4SW-06",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": "C118141"
+          }
+        ],
+        [
+          "Reset",
+          1,
+          "KEY-SMD_2P-L6.2-W3.6-LS8.0",
+          "KEY4",
+          {
+            "Manufacturer Part": "K2-1107ST-A4SW-06",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": "C118141"
+          }
+        ],
+        [
+          "WS2812B",
+          1,
+          "LED-SMD_L4.0-W1.7_WS2812B-4020",
+          "LED1",
+          {
+            "Manufacturer Part": "WS2812B-4020side-WGYH",
+            "Manufacturer": "null",
+            "Supplier": "LCSC",
+            "Supplier Part": "C9900147583"
+          }
+        ],
+        [
+          "MSP430FR2153TDBTR",
+          1,
+          "TSSOP-38_L9.7-W4.4-P0.50-LS6.4-TL",
+          "MCU",
+          {
+            "Manufacturer Part": "MSP430FR2153TDBTR",
+            "Manufacturer": "TI(德州仪器)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C2054995"
+          }
+        ],
+        [
+          "_",
+          1,
+          "SLIDE-POTENTIOMETER-45MM",
+          "POT",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "330",
+          2,
+          "R0603",
+          "R1,R9",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "1k",
+          7,
+          "R0603",
+          "R2,R3,R4,R5,R6,R18,R19",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "100",
+          1,
+          "R0603",
+          "R7",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "620",
+          1,
+          "R0603",
+          "R10",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "10k",
+          4,
+          "R0603",
+          "R11,R12,R13,R14",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "MCP7940N-I/P",
+          1,
+          "DIP-8_L9.8-W6.6-P2.54-LS7.6-BL",
+          "RTC",
+          {
+            "Manufacturer Part": "MCP7940N-I/P",
+            "Manufacturer": "MICROCHIP(美国微芯)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C153264"
+          }
+        ],
+        [
+          "Heartbeat LED",
+          1,
+          "LED0603_GREEN",
+          "STATUS1",
+          {
+            "Manufacturer Part": "19-217/GHC-YR1S2/3T",
+            "Manufacturer": "EVERLIGHT(台湾亿光)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C72043"
+          }
+        ],
+        [
+          "NHD-0420AZ-FSW-GBW-33V3",
+          1,
+          "LCD-TH_NHD-0420AZ-FSW-GBW-33V3",
+          "U1",
+          {
+            "Manufacturer Part": "NHD-0420AZ-FSW-GBW-33V3",
+            "Manufacturer": "Newhaven display",
+            "Supplier": "LCSC",
+            "Supplier Part": "C17569191"
+          }
+        ],
+        [
+          "LMT87LPM",
+          1,
+          "TO-92-3_L4.8-W3.7-P2.60-L",
+          "U2",
+          {
+            "Manufacturer Part": "LMT87LPM",
+            "Manufacturer": "TI(德州仪器)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C2861759"
+          }
+        ],
+        [
+          "SN74LS08N",
+          1,
+          "PDIP-14_L19.3-W6.4-P2.54-LS7.9-BL-1",
+          "U3",
+          {
+            "Manufacturer Part": "SN74LS08N",
+            "Manufacturer": "TI(德州仪器)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C2869595"
+          }
+        ],
+        [
+          "32.768KHz",
+          1,
+          "CRYSTAL-TH_BD2.0-L6.0-P1.27",
+          "X1",
+          {
+            "Manufacturer Part": "CFS-20632768EZF",
+            "Manufacturer": "null",
+            "Supplier": "LCSC",
+            "Supplier Part": "C326534"
+          }
+        ]
+      ],
+      "updateTime": 1773163819,
+      "createTime": 1773163819,
+      "histories": [],
+      "created_at": "2026-03-10 11:30:19",
+      "updated_at": "2026-03-10 11:30:19"
+    }
+  ],
+  "sort": [],
+  "title": "Project5 Circuit Diagrams",
+  "foldername": "Project5 Circuit Diagrams",
+  "schfilename": "Project5 Circuit Diagrams.json",
+  "schfilemtime": 1773163819662
+}
