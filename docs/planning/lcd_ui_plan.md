@@ -2,10 +2,7 @@
 
 ## LCD Screen UI Format
 
-$Pattern$                     
-Period = $xx.xx$ s            
-$xx.x$ ^C            N = $xx$ 
-$HH:MM:SS mm/dd/yy$           
+![lcd_ui](../assets/lcd_ui_format.png)
 
 ## lcd_sys_status UI
 
