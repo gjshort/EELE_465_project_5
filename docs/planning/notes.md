@@ -35,7 +35,7 @@
 
 * LED Pattern: LUT of strings that are accessed by an offset value according to the pattern number
 	* "Toggle" , "Up Counter" , "In and Out" , "Down Counter" , "Rotate Left" , "Fill Right"
-* LED Period:  "Period = " + "x.x" + " s" 
+* LED Period:  "Period = " + "x.xx" + " s" 
 	* x.x is the period in ASCII
 * Temperature: "xx.x" + " ^C"
 	* xx.x is the temp in ASCII

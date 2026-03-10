@@ -16,6 +16,15 @@ static const uint WINDOW_OFFSET;
 static const uint TIME_DATE_OFFSET;
 ```
 
+### Field Widths
+```c
+static const uint8_t PATTERN_FIELD_WIDTH = 12;
+static const uint8_t PERIOD_FIELD_WIDTH = 15;
+static const uint8_t TEMP_FIELD_WIDTH = 7;
+static const uint8_t WINDOW_FIELD_WIDTH = 6;
+static const uint8_t TIME_DATE_FIELD_WIDTH = 17;
+```
+
 ### Hardcoded UI Formatting
 
 ```c
