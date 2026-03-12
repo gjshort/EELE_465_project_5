@@ -126,24 +126,7 @@ void StickFiller(u_char g, u_char r, u_char b) {
     sendStick();
 }
 
-/********************  
-    This was the button used for switching
-    between RTC registers and LED bar patterns.
-
-    Now it will be used to change color of LED stick
-************************************************************/
-void init_LEDstick_color_button() {
-
-    P3SEL0 &= ~BIT5;    // Set to Digital IO
-    P3SEL1 &= ~BIT5;
-
-    P3DIR &= ~BIT5;     // Set as input
-    P3REN |= BIT5;      // Enable resistor
-    P3OUT &= ~BIT5;     // Pull down resistor
-
-}
-
-// Button connected to P3.5 is pressed we change the color of the first LED
+// When button is pressed we change the color of the first LED
 void stickColor_change() {
 
     //__delay_cycles(4000000);                    // is button still pressed?
@@ -176,7 +159,7 @@ void colorStateSingle() {
 
         default:    break;
     }
-    //__delay_cycles(4000000);     // 0.25s delay
+    
     sendStick();
 
 }
@@ -202,44 +185,7 @@ void colorStateWhole() {
             default:    break;
         }
 
-    //__delay_cycles(4000000);     // 0.25s delay
     sendStick();
-
-}
-
-void gradient(u_char g, u_char r, u_char b) {
-
-    /**
-        This function only works with r, g, b selected
-        one at a time, not exactly in the req doc so
-        just for funsies
-    **/
-    if((g != 0) && (r == 0) && (b == 0)) {      // if first pixel is green
-        for(g = 255; g > 0; g--) {
-            setColor(0, g, 0, 0);
-            sendStick();
-            //__delay_cycles(400000);
-
-        }
-    }
-
-    if((g == 0) && (r != 0) && (b == 0)) {    // if first pixel is red
-        for(r = 255; r > 0; r--) {
-            setColor(0, r, 0, 0);
-            sendStick();
-            //__delay_cycles(400000);
-
-        }
-    }
-
-    if((g == 0) && (r == 0) && (b != 0)) {    // if first pixel is blue
-        for(b = 255; b > 0; b--) {
-            setColor(0, b, 0, 0);
-            sendStick();
-            //__delay_cycles(400000);
-
-        }
-    }
 
 }
 
@@ -250,7 +196,16 @@ void potStick(uint16_t LEDpot) {
            lighting up a pixel */
         TB0CTL &= ~MC__STOP;    // Stop timer
         if(LEDpot <= 50) {
-            // Nothing
+            setColor(0, 0, 0, 0);
+            setColor(1, 0, 0, 0);
+            setColor(2, 0, 0, 0);
+            setColor(3, 0, 0, 0);
+            setColor(4, 0, 0, 0);
+            setColor(5, 0, 0, 0);
+            setColor(6, 0, 0, 0);
+            setColor(7, 0, 0, 0);
+            setColor(8, 0, 0, 0);
+            setColor(9, 0, 0, 0);
             TB0CCR0 = 32768;
         } else if(LEDpot <= 100) {
             setColor(0, 50, 50, 0);

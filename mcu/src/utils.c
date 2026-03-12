@@ -175,12 +175,12 @@ uint8_t DECtoBCD(uint8_t DEC) {
 }
 
 /**
- * Inits the A5 ADC input
+ * Inits the A4 ADC input
  */
-void init_adc_a5()
+void init_adc_a4()
 {
-    P1SEL1 |= BIT5;
-    P1SEL0 |= BIT5;         // Set P1.5 to analog input
+    P1SEL1 |= BIT4;
+    P1SEL0 |= BIT4;         // Set P1.4 to analog input
     
     //ADCCTL0
     ADCCTL0 &= ~ADCSHT;     //Clear sample and hold timer

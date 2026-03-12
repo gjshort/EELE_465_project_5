@@ -19,6 +19,17 @@
 typedef unsigned char u_char;
 typedef unsigned int  u_int;
 
+void init_CLK();
+void init_SPI();
+void setColor(u_int n, u_char g, u_char r, u_char b);
+void sendStick();
+void clearStick();
+void StickFiller(u_char g, u_char r, u_char b);
+void stickColor_change();
+void colorStateSingle();
+void colorStateWhole();
+void potStick(uint16_t LEDpot);
+
 /* References:   
 Citing for inspiration & useful how-to
 that helped me get started.

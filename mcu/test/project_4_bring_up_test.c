@@ -12,6 +12,7 @@
 #include "gpio.h"
 #include "utils.h"
 #include "led_pattern.h"
+#include "LEDstick.h"
 
 // -------- IRQ flags ---------
 // Temp sensor ADC
@@ -105,8 +106,6 @@ int main(void)
 
     // Buttons
     bool is_pattern_change_button_low = true;
-    bool is_stick_color_button_low = true;
-    bool is_color_change_button_low = true;
 
     // ------------- INIT MCU -----------------
     // Setup CLK
@@ -116,12 +115,11 @@ int main(void)
     init_gpio();
     init_led_bar();
     init_led_pattern_timer();
-    init_LEDstick_color_button();
 
     // Slide Potentiometer ADC
     init_ADCpot();
     // Temperature sensor ADC 
-    init_adc_a5();
+    init_adc_a4();
 
     // I2C
     init_eUSCI_B0_i2c();
@@ -144,21 +142,6 @@ int main(void)
     {
         // -------------- GPIO --------------------
 
-        // BUTTON - Change LED Stick color
-        if((P3IN & BIT5) != 0 && is_stick_color_button_low == true)
-        {
-            stickColor_change();
-            int i;
-            for (i = 5000; i > 0; i--) {}
-            is_stick_color_button_low = false;
-        }
-        else if((P3IN & BIT5) == 0 && is_stick_color_button_low == false)
-        {
-            is_stick_color_button_low = true;
-            int i;
-            for (i = 5000; i > 0; i--) {}
-        }
-
         // BUTTON - Change Pattern displayed on LED bar
         if((P3IN & BIT6) != 0 && is_pattern_change_button_low == true)
         {
@@ -176,27 +159,13 @@ int main(void)
             for (i = 5000; i > 0; i--) {}
         }
 
-        // BUTTON - Change LED bar color
-        if((P3IN & BIT7) != 0 && is_color_change_button_low == true)
-        {
-            led_bar_change_color(&led_bar);
-            int i;
-            for (i = 5000; i > 0; i--) {}
-            is_color_change_button_low = false;
-        }
-        else if((P3IN & BIT7) == 0 && is_color_change_button_low == false)
-        {
-            is_color_change_button_low = true;
-            int i;
-            for (i = 5000; i > 0; i--) {}
-        }
-
         // BUTTON - Reset System
-        if((P1IN & BIT4) != 0)
+        if((P3IN & BIT5) != 0)
         {   
             // Go to pattern 0
             led_bar_pattern.pattern_num = 5;
             led_pat_change_pattern(&led_bar_pattern);
+            clearStick();
             TB0CCTL0 |= CCIE;     // Restart pattern state timer IRQ
         }
 
@@ -300,7 +269,7 @@ int main(void)
             ADCCTL0 &= ~ADCENC;
             ADCCTL0 &= ~ADCON;
             ADCMCTL0 &= ~ADCINCH;
-            ADCMCTL0 |= ADCINCH_5;              // Set ADC source to P1.5
+            ADCMCTL0 |= ADCINCH_4;              // Set ADC source to P1.4
             ADCCTL0 |= ADCON;
             ADCCTL0 |= ADCENC | ADCSC;          // Start ADC conversion
         }
