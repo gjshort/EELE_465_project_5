@@ -60,3 +60,8 @@ targetConfigs/
 
 # Draw.io backups
 *.drawio.bkp
+
+# Python Environment
+*.spec
+uv.lock
+uv.lock
