@@ -76,6 +76,13 @@ void ftoa_2(float data, char result[16])
         rev_frac_part /= 10;
     }
 
+    // Handle case when hundreths place is 0 and
+    // reversing number removes it
+    if(frac_part % 10 == 0)
+    {
+        result[digit_idx++] = '0';
+    }
+
     // String null termination
     result[digit_idx] = '\0';
 }

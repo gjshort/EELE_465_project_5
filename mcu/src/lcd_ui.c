@@ -1,0 +1,75 @@
+#include <msp430fr2153.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include "lcd_ui.h"
+#include "my_float.h"
+
+// Field Offset Addresses
+// See LCD Datasheet and LCD UI Plan doc
+static const uint8_t PATTERN_OFFSET = 0x00;
+static const uint8_t PERIOD_OFFSET = 0x40;
+static const uint8_t TEMPERATURE_OFFSET = 0x14;
+static const uint8_t WINDOW_OFFSET = 0x22;
+static const uint8_t TIME_DATE_OFFSET = 0x54;
+
+// Field Widths
+static const uint8_t PATTERN_FIELD_WIDTH = 12;
+static const uint8_t PERIOD_FIELD_WIDTH = 15;
+static const uint8_t TEMP_FIELD_WIDTH = 7;
+static const uint8_t WINDOW_FIELD_WIDTH = 6;
+static const uint8_t TIME_DATE_FIELD_WIDTH = 17;
+
+// Hardcoded Field Formatting
+
+static const char* degrees_str = " \xDF C";      // Degree sign is in LCD DDRAM @ 0xDF
+static const char* window_num_str = "N = ";
+
+
+static char pattern_names[][PATTERN_FIELD_WIDTH + 1] = {"Toggle      ", "Up Counter  ", "In and Out  ", 
+                                                        "Down Counter", "Rotate Left ", "Fill Right  "};
+
+/**
+ * Writes the name of the active pattern to the LCD
+ * @param pattern_num - the number of the current pattern
+ * 
+ * Sets the cursor to the Pattern Field Offset on the LCD
+ * and then writes the active pattern string. The strings
+ * are of fixed width so that shorter words fully overwrite
+ * previously written longer ones.
+ *
+ */
+void lcd_ui_write_pattern(uint8_t pattern_num)
+{
+    
+
+    // lcd_set_cursor(PATTERN_OFFSET);
+    // lcd_write_string(pattern_names[pattern_num]);
+    
+}
+
+/**
+ * Writes the period of the active pattern to the LCD
+ * @param pattern_period - floating point rep. of period in seconds
+ *
+ * Sends formatted strings along with the ASCII rep. of the
+ * floating point period.
+ *
+ */
+void lcd_ui_write_period(float pattern_period)
+{
+    // UI formatting strings
+    const char *period_str = "Period = ";
+    const char *seconds_str = " s";
+
+    // Convert period to string
+    char pat_period_str[16];
+    ftoa_2(pattern_period, pat_period_str);
+
+    /*
+    lcd_set_cursor(PERIOD_OFFSET);
+    lcd_write_string(period_str);
+    lcd_write_string(pat_period_str);
+    lcd_write_string(seconds_str);
+    */
+
+}
