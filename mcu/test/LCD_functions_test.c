@@ -4,6 +4,9 @@
 *   Class:  EELE 465
 * Purpose:  I don't even know if this sucker turns on or not
             if it does, hell yeah lets write some characters
+
+            03.13.2026: Okay it turns on, good stuff. So let's 
+            test all the fun stuff :)
     
  **************************************************************/
 
@@ -27,7 +30,8 @@ int main(void)
     // Disable low-power mode
     PM5CTL0 &= ~LOCKLPM5;
 
-    LCD_write_byte('A', 1);
+    LCD_write_string_here(0, 1, "Hot Dog City Blud");
+    
 
     while(1) {}
 

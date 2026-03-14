@@ -11,6 +11,9 @@
  #include <stdint.h>
  #include "LCD_Driver.h"
 
+// DDRAM addresses mapping for 4 rows (0, 1, 2, 3) used in LCD_set_cursor()
+static const uint8_t LCD_row[4] = {0x00, 0x40, 0x14, 0x54};
+
 // Mapping LCD interface to MSP, 4-bit parallel mode. NO R/W pin, tied to gnd.
 LCD_interface NH_LCD = {
 
@@ -42,9 +45,12 @@ void LCD_set_pin_low(LCD_pin *p) {
 // LCD enable latch pulse function
 void LCD_pulse_enable() {
 
+    __delay_cycles(80);                 // data setup time ~5us
+
     LCD_set_pin_high(&NH_LCD.E);
-             __delay_cycles(20);
+            __delay_cycles(200);        // Set E high
      LCD_set_pin_low(&NH_LCD.E);
+            __delay_cycles(200);        // Trigger E low
 
 }
 
@@ -78,13 +84,14 @@ void LCD_write_bus(uint8_t nibble) {
     } else {
          LCD_set_pin_low(&NH_LCD.D4);           // if (0byyyX & 0b0001) = 0, D4 = 0
     }
+
 }
 
 // Actual init nibble write to LCD
 void LCD_write_init_nibble(uint8_t nibble) {
 
     LCD_write_bus(nibble);
-    LCD_pulse_enable();
+       LCD_pulse_enable();
 
 }
 
@@ -101,6 +108,7 @@ void LCD_write_byte(uint8_t data, uint8_t rs) {
     // Send upper nibble 
     LCD_write_bus(data >> 4);       // 0bXXXXyyyy --> 0b0000XXXX
           LCD_pulse_enable();       // latch that sucker
+         __delay_cycles(400);       // Delay padding
 
     // Mask and send lower nibble
     LCD_write_bus(data & 0x0F);     // 0bXXXXyyyy & 0b00001111 = 0b0000yyyy
@@ -128,8 +136,7 @@ void LCD_init_4bit() {
          so we gotta like brute force this thing to get into
          8-bit mode until it knows what its doing before we 
          go into 4-bit mode or else LCD init comes across as 
-         garbled junk.
-         Hence lines (120 - 130) ***/
+         garbled junk. ***/
 
     // Force 8-bit mode
     LCD_write_init_nibble(0x3);     // so yeah remember when we only wired D7-D4?
@@ -150,33 +157,107 @@ void LCD_init_4bit() {
     /*** Startup Commands ***/
 
     // 4-bit , 2 - line , 5x8 font
-    LCD_write_byte(0x28, 0);        // 0x28 = 0b00101000
+    LCD_write_byte(0x28,0);         // 0x28 = 0b00101000
                                     // DL = 0 (4-bit), N = 1 (2-line), F = 0 (5x8 font)
 
     // Display ON
-    LCD_write_byte(0x0E, 0);        // 0x0C = 0b00001100
-                                    // D = 1 (display ON), C = 0 (no cursor), B = 0 (no blink)
+    LCD_write_byte(0x0F,0);         // 0x0C = 0b00001111
+                                    // D = 1 (display ON), C = 1 (cursor ON), B = 1 (blink ON)
 
     // Clear Display
-    LCD_write_byte(0x01, 0);        // 0x01 = 0b00000001
-      __delay_cycles(25000);        // ~1.5ms
+    LCD_write_byte(0x01,0);        
+     __delay_cycles(25000);        // ~1.5ms, this command is a big one so gotta give it time to execute
 
     // Entry Mode
-    LCD_write_byte(0x06, 0);        // 0x06 = 0b00000110 
+    LCD_write_byte(0x06,0);        
 }
 
-    // Initialize main clk to 16MHz
+    // Initialize main clk to 16MHz, from project 4
     void init_CLK() {
 
     FRCTL0 = FRCTLPW | NWAITS_1;
-    __bis_SR_register(SCG0);
+        __bis_SR_register(SCG0);
 
     CSCTL3 = SELREF__REFOCLK;
-    CSCTL1 = DCORSEL_5;
-    CSCTL2 = FLLD_0 + 487;
-    __delay_cycles(3);
+          CSCTL1 = DCORSEL_5;
+       CSCTL2 = FLLD_0 + 487;
+           __delay_cycles(3);
 
     __bic_SR_register(SCG0);
     CSCTL4 = SELMS__DCOCLKDIV | SELA__REFOCLK;
+
+}
+
+// --------------------------------------------------------------- HELPER FUNCTIONALITY ------------------------------------------------------------ //
+
+/*** So like, we got functions that let's you do commands
+     and write single characters. I do have a *cough* spoiled
+     partner, he requests a string function and command functions
+     so he doesn't have to know hex values. Back-end developing is 
+     some chopped stuff I tell ya. Also I learned about statics. FIRE ***/
+
+// CMD function, this is the back end stuff I was telling you man. 3 lines of hardcore code, front-end guys don't get it.
+static void LCD_cmd(uint8_t cmd) {
+    LCD_write_byte(cmd, 0);
+}
+
+// Okay using said function above I shall go ham.
+void LCD_clear() {
+
+            LCD_cmd(0x01);
+    __delay_cycles(25000);
+
+}
+
+void LCD_home() {
+
+            LCD_cmd(0x02);
+    __delay_cycles(25000);
+
+}
+
+// Write a single character without having to address RS bit
+void LCD_type_char(char c) {
+
+    LCD_write_byte((uint8_t)c, 1);      // (uint8_t)c converts char ---> unsigned 8-bit number
+
+}
+
+// This function lets you set the cursor anywhere on the display for a 20x4 address
+void LCD_set_cursor(uint8_t col, uint8_t row) {
+
+    if(row > 3) {
+        row = 3;        // safety so we don't brick, we ain't got no more than 4 rows!
+    }
+
+    if(col > 19) {
+        col = 19;       // we ain't got no more than 20 coloumns!
+    }
+
+    uint8_t addr = LCD_row[row] + col;
+                 LCD_cmd(0x80 | addr);      // 0x80 command sets DDRAM address pointer
+
+}
+
+/*** Okay, I am about to get FREAKY up in here,
+     I am gonna make a function so we can write 
+     strings. ***/
+
+void LCD_write_string(const char *s) {
+
+    while(*s) {
+        LCD_type_char(*s);      // Since we do not want to over-write other info
+                      s++;      // on the screen. Partner brought up NULL-terminated strings.
+                                // so that is essentially what this will do! It goes until *s
+                                // finds a NULL terminator and then stops writing. 
+    }
+
+}
+
+// EXTRA freaky string function, set cursor perhaps???
+void LCD_write_string_here(uint8_t col, uint8_t row, const char *s) {
+
+    LCD_set_cursor(col, row);
+         LCD_write_string(s);
 
 }
