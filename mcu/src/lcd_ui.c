@@ -1,16 +1,16 @@
 #include <msp430fr2153.h>
 #include <stdint.h>
 #include <stdbool.h>
+#include <stdlib.h>
 #include "lcd_ui.h"
 #include "LCD_Driver.h"
 #include "my_float.h"
+#include "RTC.h"
 
 // Field Offset Coordinates
 // See LCD Datasheet and LCD UI Plan doc
 static const uint8_t WINDOW_OFFSET_COL = 14;
 static const uint8_t WINDOW_OFFSET_ROW = 2;
-static const uint8_t TIME_DATE_OFFSET_COL = 0;
-static const uint8_t TIME_DATE_OFFSET_ROW = 3;
 
 // Field Widths
 static const uint8_t PATTERN_FIELD_WIDTH = 12;
@@ -19,12 +19,7 @@ static const uint8_t TEMP_FIELD_WIDTH = 7;
 static const uint8_t WINDOW_FIELD_WIDTH = 6;
 static const uint8_t TIME_DATE_FIELD_WIDTH = 17;
 
-// Hardcoded Field Formatting
-
-
-static const char* window_num_str = "N = ";
-
-
+// LED Pattern Names
 static char pattern_names[][PATTERN_FIELD_WIDTH + 1] = {"Toggle      ", "Up Counter  ", "In and Out  ", 
                                                         "Down Counter", "Rotate Left ", "Fill Right  "};
 
@@ -98,5 +93,60 @@ void lcd_ui_write_temp(float temperature)
     LCD_write_string(temp_str);
     LCD_write_string(degrees_str);
     LCD_write_string(celsius_str);
+
+}
+
+/**
+ * Pack the given buffer with the RTC time in ASCII
+ * @param rtc_time - pointer to a defined struct for the RTC
+ * @param buf - buffer the time message will be written to.
+ *              MUST BE OF LENGTH 18 OR MORE. USER BEWARE.
+ *
+ * Helper function for converting RTC time to a string that
+ * can be sent to the LCD.
+ *
+ * Format: "HH:MM:SS MM/DD/YY\0"
+ *
+ */
+static void rtc_time_to_str(MCP7940N_time *rtc_time, char *buf)
+ {
+    buf[0]  = ((rtc_time->hours & 0x30) >> 4) + '0';      // strip 12/24hr mode bit
+    buf[1]  = (rtc_time->hours & 0x0F) + '0';
+    buf[2]  = ':';
+    buf[3]  = ((rtc_time->minutes & 0xF0) >> 4) + '0';
+    buf[4]  = (rtc_time->minutes & 0x0F) + '0';
+    buf[5]  = ':';
+    buf[6]  = ((rtc_time->seconds & 0x70) >> 4) + '0';    // Strip ST bit
+    buf[7]  = (rtc_time->seconds & 0x0F) + '0';
+    buf[8] = ' ';
+    buf[9] = ((rtc_time->month & 0x10) >> 4) + '0';      // Strip LPYR bit
+    buf[10] = (rtc_time->month & 0x0F) + '0';
+    buf[11] = '/';
+    buf[12] = ((rtc_time->date & 0x30) >> 4) + '0';
+    buf[13] = (rtc_time->date & 0x0F) + '0';
+    buf[14] = '/';
+    buf[15] = ((rtc_time->year & 0xF0) >> 4) + '0';
+    buf[16] = (rtc_time->year & 0x0F) + '0';
+    buf[17] = '\0';
+ }
+
+/**
+ * Writes the current time and date to the LCD
+ * @param rtc_time - pointer to a defined struct for the RTC
+ *
+ * Converts the RTC time and date into a formatted string and
+ * then writes it to the LCD. 
+ */
+void lcd_ui_write_date_time(MCP7940N_time *rtc_time)
+{
+    // UI Formatting
+    const uint8_t TIME_DATE_OFFSET_COL = 0;
+    const uint8_t TIME_DATE_OFFSET_ROW = 3;
+
+    // Convert RTC data to a string
+    char time_date_str[18];
+    rtc_time_to_str(rtc_time, time_date_str);
+
+    LCD_write_string_here(TIME_DATE_OFFSET_COL, TIME_DATE_OFFSET_ROW, time_date_str);
 
 }
