@@ -6,10 +6,6 @@
 
 // Field Offset Coordinates
 // See LCD Datasheet and LCD UI Plan doc
-static const uint8_t PATTERN_OFFSET_COL = 0;
-static const uint8_t PATTERN_OFFSET_ROW = 0;
-static const uint8_t PERIOD_OFFSET_COL  = 0;
-static const uint8_t PERIOD_OFFSET_ROW  = 1;
 static const uint8_t TEMPERATURE_OFFSET_COL = 0;
 static const uint8_t TEMPERATURE_OFFSET_ROW = 2;
 static const uint8_t WINDOW_OFFSET_COL = 14;
@@ -45,6 +41,9 @@ static char pattern_names[][PATTERN_FIELD_WIDTH + 1] = {"Toggle      ", "Up Coun
  */
 void lcd_ui_write_pattern(uint8_t pattern_num)
 {
+    const uint8_t PATTERN_OFFSET_COL = 0;
+    const uint8_t PATTERN_OFFSET_ROW = 0;
+    
     LCD_write_string_here(PATTERN_OFFSET_COL, PATTERN_OFFSET_ROW, pattern_names[pattern_num]);   
 }
 
@@ -58,9 +57,11 @@ void lcd_ui_write_pattern(uint8_t pattern_num)
  */
 void lcd_ui_write_period(float pattern_period)
 {
-    // UI formatting strings
+    // UI formatting
     const char *period_str = "Period = ";
     const char *seconds_str = " s";
+    const uint8_t PERIOD_OFFSET_COL = 0;
+    const uint8_t PERIOD_OFFSET_ROW = 1;
 
     // Convert period to string
     char pat_period_str[16];
