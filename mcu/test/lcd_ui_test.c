@@ -22,7 +22,8 @@ int main(void)
 
     LCD_clear();
     lcd_ui_write_pattern(0);
-    lcd_ui_write_period(1.41);
+    lcd_ui_write_period(0.56);
+    lcd_ui_write_temp(19.0);
 
     while(1) {}
 

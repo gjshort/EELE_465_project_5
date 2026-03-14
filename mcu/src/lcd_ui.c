@@ -2,12 +2,11 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "lcd_ui.h"
+#include "LCD_Driver.h"
 #include "my_float.h"
 
 // Field Offset Coordinates
 // See LCD Datasheet and LCD UI Plan doc
-static const uint8_t TEMPERATURE_OFFSET_COL = 0;
-static const uint8_t TEMPERATURE_OFFSET_ROW = 2;
 static const uint8_t WINDOW_OFFSET_COL = 14;
 static const uint8_t WINDOW_OFFSET_ROW = 2;
 static const uint8_t TIME_DATE_OFFSET_COL = 0;
@@ -22,7 +21,7 @@ static const uint8_t TIME_DATE_FIELD_WIDTH = 17;
 
 // Hardcoded Field Formatting
 
-static const char* degrees_str = " \xDF C";      // Degree sign is in LCD DDRAM @ 0xDF
+
 static const char* window_num_str = "N = ";
 
 
@@ -41,6 +40,7 @@ static char pattern_names[][PATTERN_FIELD_WIDTH + 1] = {"Toggle      ", "Up Coun
  */
 void lcd_ui_write_pattern(uint8_t pattern_num)
 {
+    // UI Formatting
     const uint8_t PATTERN_OFFSET_COL = 0;
     const uint8_t PATTERN_OFFSET_ROW = 0;
     
@@ -72,4 +72,31 @@ void lcd_ui_write_period(float pattern_period)
     LCD_write_string(pat_period_str);
     LCD_write_string(seconds_str);
     
+}
+
+/**
+ * Writes the current temperature to the LCD
+ * @param temperature - floating point rep. of temperature in *C
+ *
+ * Sends formatted strings and the ASCII rep. of the 
+ * floating point temperature.
+ *
+ */
+void lcd_ui_write_temp(float temperature)
+{
+    // UI Formatting
+    const uint8_t TEMPERATURE_OFFSET_COL = 0;
+    const uint8_t TEMPERATURE_OFFSET_ROW = 2;
+    const char* degrees_str = " \xDF";      // Degree sign is in LCD DDRAM @ 0xDF
+    const char* celsius_str = "C";
+
+    // Convert temperature to string
+    char temp_str[16];
+    ftoa_2(temperature, temp_str);
+
+    LCD_set_cursor(TEMPERATURE_OFFSET_COL, TEMPERATURE_OFFSET_ROW);
+    LCD_write_string(temp_str);
+    LCD_write_string(degrees_str);
+    LCD_write_string(celsius_str);
+
 }
