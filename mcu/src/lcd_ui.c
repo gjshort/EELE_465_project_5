@@ -4,13 +4,18 @@
 #include "lcd_ui.h"
 #include "my_float.h"
 
-// Field Offset Addresses
+// Field Offset Coordinates
 // See LCD Datasheet and LCD UI Plan doc
-static const uint8_t PATTERN_OFFSET = 0x00;
-static const uint8_t PERIOD_OFFSET = 0x40;
-static const uint8_t TEMPERATURE_OFFSET = 0x14;
-static const uint8_t WINDOW_OFFSET = 0x22;
-static const uint8_t TIME_DATE_OFFSET = 0x54;
+static const uint8_t PATTERN_OFFSET_COL = 0;
+static const uint8_t PATTERN_OFFSET_ROW = 0;
+static const uint8_t PERIOD_OFFSET_COL  = 0;
+static const uint8_t PERIOD_OFFSET_ROW  = 1;
+static const uint8_t TEMPERATURE_OFFSET_COL = 0;
+static const uint8_t TEMPERATURE_OFFSET_ROW = 2;
+static const uint8_t WINDOW_OFFSET_COL = 14;
+static const uint8_t WINDOW_OFFSET_ROW = 2;
+static const uint8_t TIME_DATE_OFFSET_COL = 0;
+static const uint8_t TIME_DATE_OFFSET_ROW = 3;
 
 // Field Widths
 static const uint8_t PATTERN_FIELD_WIDTH = 12;
@@ -40,11 +45,7 @@ static char pattern_names[][PATTERN_FIELD_WIDTH + 1] = {"Toggle      ", "Up Coun
  */
 void lcd_ui_write_pattern(uint8_t pattern_num)
 {
-    
-
-    // lcd_set_cursor(PATTERN_OFFSET);
-    // lcd_write_string(pattern_names[pattern_num]);
-    
+    LCD_write_string_here(PATTERN_OFFSET_COL, PATTERN_OFFSET_ROW, pattern_names[pattern_num]);   
 }
 
 /**
@@ -65,11 +66,9 @@ void lcd_ui_write_period(float pattern_period)
     char pat_period_str[16];
     ftoa_2(pattern_period, pat_period_str);
 
-    /*
-    lcd_set_cursor(PERIOD_OFFSET);
-    lcd_write_string(period_str);
-    lcd_write_string(pat_period_str);
-    lcd_write_string(seconds_str);
-    */
-
+    LCD_set_cursor(PERIOD_OFFSET_COL, PERIOD_OFFSET_ROW);
+    LCD_write_string(period_str);
+    LCD_write_string(pat_period_str);
+    LCD_write_string(seconds_str);
+    
 }
