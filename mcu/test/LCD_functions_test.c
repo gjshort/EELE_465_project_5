@@ -30,7 +30,9 @@ int main(void)
     // Disable low-power mode
     PM5CTL0 &= ~LOCKLPM5;
 
-    LCD_write_string_here(0, 1, "Hot Dog City Blud");
+    LCD_write_string_here(0, 1, "Hello World!");
+    LCD_cursor_no_blink();
+    LCD_cursor_off();
     
 
     while(1) {}

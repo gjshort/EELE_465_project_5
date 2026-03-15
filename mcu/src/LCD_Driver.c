@@ -157,16 +157,16 @@ void LCD_init_4bit() {
     /*** Startup Commands ***/
 
     // 4-bit , 2 - line , 5x8 font
-    LCD_write_byte(0x28,0);         // 0x28 = 0b00101000
+    LCD_write_byte(0x28, 0);        // 0x28 = 0b00101000
                                     // DL = 0 (4-bit), N = 1 (2-line), F = 0 (5x8 font)
 
     // Display ON
-    LCD_write_byte(0x0F,0);         // 0x0C = 0b00001111
+    LCD_write_byte(0x0F, 0);        // 0x0C = 0b00001111
                                     // D = 1 (display ON), C = 1 (cursor ON), B = 1 (blink ON)
 
     // Clear Display
-    LCD_write_byte(0x01,0);        
-     __delay_cycles(25000);        // ~1.5ms, this command is a big one so gotta give it time to execute
+    LCD_write_byte(0x01, 0);        
+      __delay_cycles(25000);        // ~1.5ms, this command is a big one so gotta give it time to execute
 
     // Entry Mode
     LCD_write_byte(0x06,0);        
@@ -191,17 +191,15 @@ void LCD_init_4bit() {
 // --------------------------------------------------------------- HELPER FUNCTIONALITY ------------------------------------------------------------ //
 
 /*** So like, we got functions that let's you do commands
-     and write single characters. I do have a *cough* spoiled
-     partner, he requests a string function and command functions
-     so he doesn't have to know hex values. Back-end developing is 
-     some chopped stuff I tell ya. Also I learned about statics. FIRE ***/
+     and write single characters. Let's use those to make
+     some useful functions that help automate the overall process ***/
 
 // CMD function, this is the back end stuff I was telling you man. 3 lines of hardcore code, front-end guys don't get it.
 static void LCD_cmd(uint8_t cmd) {
     LCD_write_byte(cmd, 0);
 }
 
-// Okay using said function above I shall go ham.
+// Clear display entirely
 void LCD_clear() {
 
             LCD_cmd(0x01);
@@ -209,6 +207,7 @@ void LCD_clear() {
 
 }
 
+// Return cursor to the top left of the display
 void LCD_home() {
 
             LCD_cmd(0x02);
@@ -216,10 +215,24 @@ void LCD_home() {
 
 }
 
-// Write a single character without having to address RS bit
-void LCD_type_char(char c) {
+// Turn cursor blink on, (cursor ON, blink ON)
+void LCD_cursor_blink() {
 
-    LCD_write_byte((uint8_t)c, 1);      // (uint8_t)c converts char ---> unsigned 8-bit number
+    LCD_cmd(0x0F);
+
+}
+
+// Turn cursor blink off, (cursor ON, blink OFF)
+void LCD_cursor_no_blink() {
+
+    LCD_cmd(0x0E);
+
+}
+
+// Turn cursor off
+void LCD_cursor_off() {
+
+    LCD_cmd(0x0C);
 
 }
 
@@ -236,6 +249,13 @@ void LCD_set_cursor(uint8_t col, uint8_t row) {
 
     uint8_t addr = LCD_row[row] + col;
                  LCD_cmd(0x80 | addr);      // 0x80 command sets DDRAM address pointer
+
+}
+
+// Write a single character without having to address RS bit
+void LCD_type_char(char c) {
+
+    LCD_write_byte((uint8_t)c, 1);      // (uint8_t)c converts char ---> unsigned 8-bit number
 
 }
 
