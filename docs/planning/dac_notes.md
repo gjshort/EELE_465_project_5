@@ -14,8 +14,8 @@
 
 
 ## Data packet
+```c
 [0, x, GAIN, 1, {8 data bits}, x,x,x,x]
-
 
 // 0: write to DAC
 #define DAC_WRITE_BIT 0x80
@@ -30,6 +30,7 @@
 #define DAC_SHDN_BIT  0x10
 
 static const uint8_t config_bits = DAC_SHDN_BIT & ~(DAC_WRITE_BIT)
+```
 
 ```c
 dac_write_frame(uint8_t data)
