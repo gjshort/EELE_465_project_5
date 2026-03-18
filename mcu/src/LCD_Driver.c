@@ -172,8 +172,8 @@ void LCD_init_4bit() {
     LCD_write_byte(0x06,0);        
 }
 
-    // Initialize main clk to 16MHz, from project 4
-    void init_CLK() {
+// Initialize main clk to 16MHz, from project 4
+void init_CLK() {
 
     FRCTL0 = FRCTLPW | NWAITS_1;
         __bis_SR_register(SCG0);
@@ -194,12 +194,12 @@ void LCD_init_4bit() {
      and write single characters. Let's use those to make
      some useful functions that help automate the overall process ***/
 
-// CMD function, this is the back end stuff I was telling you man. 3 lines of hardcore code, front-end guys don't get it.
+// CMD function, for more direct way of writing commands to to display
 static void LCD_cmd(uint8_t cmd) {
     LCD_write_byte(cmd, 0);
 }
 
-// Clear display entirely
+// Clear display entirely, this also returns the cursor back to top left.
 void LCD_clear() {
 
             LCD_cmd(0x01);
@@ -279,5 +279,90 @@ void LCD_write_string_here(uint8_t col, uint8_t row, const char *s) {
 
     LCD_set_cursor(col, row);
          LCD_write_string(s);
+
+}
+
+// --------------------------------------------------------------- CUSTOM CHAR FUNCTIONALITY ------------------------------------------------------------ //
+
+/*** Custom char for CGRAM, the idea is in each
+     cursor position there is a 5x8 square that
+     makes up characters. So we define our own
+     character by writing explicitly what we want
+     for each row. 1 indicates turning a pixel on,
+     0 for pixels to be off. ***/
+
+/*** We can have up to 8 custom characters, to help
+     load all custom characters at once we can pass a 2-D
+     array into a funciton that will load each custom character
+     sequentially in each address. ***/
+
+const char Customs[8][8] = {
+
+    // Custom #0: Cactus, see bit image below
+    {
+        0x04,       // 0b00100
+        0x14,       // 0b10100
+        0x15,       // 0b10101
+        0x1D,       // 0b11101
+        0x07,       // 0b00111
+        0x04,       // 0b00100
+        0x04,       // 0b00100
+        0x04        // 0b00100
+    },
+
+    // Custom #1: Dash, see bit image below
+    {
+        0x00,       // 0b00000
+        0x00,       // 0b00000
+        0x00,       // 0b00000
+        0xFF,       // 0b11111
+        0x00,       // 0b00000
+        0x00,       // 0b00000
+        0x00,       // 0b00000
+        0x00,       // 0b00000
+    },
+
+    // Custom #2: Upside down cactus
+    {
+
+        0x04,       // 0b00100
+        0x04,       // 0b00100
+        0x04,       // 0b00100
+        0x07,       // 0b00111
+        0x01D,      // 0b11101
+        0x015,      // 0b10101
+        0x014,      // 0b10100
+        0x04,       // 0b00100
+
+    }
+
+    // Here you would make more... up to 8 and update enum struct in header file accordingly.
+    // ...
+
+};
+
+// Load custom char into CGRAM, write to CGRAM address
+void LCD_custom_char(char address, const char *custom_map) {
+
+    LCD_cmd(0x40 | (address << 3));         // go to CGRAM memory, address 0
+
+    uint8_t i = 0;                          // write explicit each byte to 5x7 address
+    for(i = 0; i < 8; i++) {
+        LCD_type_char(custom_map[i]);
+    }
+
+}
+
+// Helper function to laod multiple custom chars at once.
+void LCD_load_multiple_chars(const char Customs_CGRAM[][8], uint8_t addr_nmbr) {
+
+    if(addr_nmbr > 8) {
+        addr_nmbr = 8;          // CGRAM safety net, can not store > 8 custom chars
+    }
+
+    uint8_t i = 0;
+    for(i = 0; i < addr_nmbr; i++) {
+        LCD_custom_char(i, Customs_CGRAM[i]);
+    }
 
 }
