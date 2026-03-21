@@ -14,7 +14,7 @@ int main(void)
     // --------- INIT -----------
     init_CLK();
     init_SPI();
-    init_gpio(); // Add func for CS pin
+    init_dac_cs_pin();
 
     // Final Init 
     PM5CTL0 &= ~LOCKLPM5;
