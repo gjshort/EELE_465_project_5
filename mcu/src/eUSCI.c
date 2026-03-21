@@ -101,7 +101,7 @@ void init_SPI() {
     UCA0CTLW0 |= UCSYNC;
 
     UCA0CTLW0 |= UCSSEL__SMCLK;     // prescale to 2.667 MHz
-    UCA0BRW = 16;
+    UCA0BRW = 6;
 
     UCA0CTLW0 &= ~UCSWRST;          // take out of software reset
 
