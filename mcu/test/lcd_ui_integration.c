@@ -182,6 +182,7 @@ int main(void)
             // Go to pattern 0
             led_bar_pattern.pattern_num = 5;
             led_pat_change_pattern(&led_bar_pattern);
+            lcd_ui_write_pattern(led_bar_pattern.pattern_num);
             clearStick();
             TB0CCTL0 |= CCIE;     // Restart pattern state timer IRQ
         }
@@ -338,8 +339,9 @@ int main(void)
         // and LED stick light level
         if(is_slide_adc_done)
         {
-            //ADCpot_period(LEDpot);      // Change LED Bar Period
-            potStick(LEDpot);           // Change LED Stick level
+            // Change LED Stick level and update LCD
+            potStick(LEDpot);
+            lcd_ui_write_period(TB0CCR0 / (float)TB0_1_SEC);
             is_slide_adc_done = false;
             adc_busy = false;
         }        
