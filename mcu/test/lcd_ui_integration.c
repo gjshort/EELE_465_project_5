@@ -318,6 +318,7 @@ int main(void)
                 lmt87_temp_str[i] = '\0';
             }
             ftoa_2(lmt87_temp_avg, lmt87_temp_str);
+            lcd_ui_write_temp(lmt87_temp_avg);          // Update LCD
             uart_start_temp_tx = true;
 
             is_temp_adc_done = false;
