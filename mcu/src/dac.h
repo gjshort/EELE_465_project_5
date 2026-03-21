@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-void init_dac_cs_pin();
+void init_dac();
+void dac_write(uint8_t data);
 
 #endif

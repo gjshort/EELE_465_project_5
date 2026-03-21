@@ -14,7 +14,7 @@ int main(void)
     // --------- INIT -----------
     init_CLK();
     init_SPI();
-    init_dac_cs_pin();
+    init_dac();
 
     // Final Init 
     PM5CTL0 &= ~LOCKLPM5;
@@ -22,6 +22,9 @@ int main(void)
 
     while(1)
     {
-
+        dac_write(255);        // Check SPI polarity and phase during integration!!
+        __delay_cycles(8000000);
+        dac_write(128);
+        __delay_cycles(8000000);
     }
 }

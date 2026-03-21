@@ -90,18 +90,18 @@ void init_SPI() {
 
     // Set pin for SPI SIMO on UCA0
     P1SEL0 |= BIT7;
-    P1DIR |= BIT7;
+    P1SEL1 &= ~BIT7;
 
     UCA0CTLW0 |= UCSWRST;           // enable software reset
 
     UCA0CTLW0 &= ~UCCKPL;
-    UCA0CTLW0 &= ~UCCKPH;
+    UCA0CTLW0 |= UCCKPH;
     UCA0CTLW0 |= UCMSB;             // configure to 3-pin SPI, master, tx MSB first
     UCA0CTLW0 |= UCMST;
     UCA0CTLW0 |= UCSYNC;
 
     UCA0CTLW0 |= UCSSEL__SMCLK;     // prescale to 2.667 MHz
-    UCA0BRW = 6;
+    UCA0BRW = 16;
 
     UCA0CTLW0 &= ~UCSWRST;          // take out of software reset
 
