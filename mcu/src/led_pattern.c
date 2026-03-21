@@ -37,7 +37,7 @@ void init_led_pattern_timer()
     // --------- TB0 ----------
     // LED_bar pattern state change time (default 1 sec.)
     TB0CTL |= TBCLR;            // Clear timers and dividers
-    TB0CTL |= TBSSEL__ACLK;     // Use ACLK (1 MHz)
+    TB0CTL |= TBSSEL__ACLK;     // Use ACLK (32.678 kHz)
     TB0CTL |= MC__UP;           // Use UP mode for compares
 
     TB0CTL |= CNTL_0;           // 16-bit counter
