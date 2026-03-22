@@ -240,6 +240,7 @@ int main(void)
             if(rtc_reg_idx == RTC_NUM_TIME_REGS - 1)    // Done reading
             {   
                 rtc_reg_idx = 0;
+                lcd_ui_write_date_time(&rtc_time);      // Update LCD
                 uart_start_time_tx = true;              // Start UART Tx of time
             }
             else                                        // Still reading
