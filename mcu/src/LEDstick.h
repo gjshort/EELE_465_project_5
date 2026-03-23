@@ -19,8 +19,6 @@
 typedef unsigned char u_char;
 typedef unsigned int  u_int;
 
-void init_CLK();
-void init_SPI();
 void setColor(u_int n, u_char g, u_char r, u_char b);
 void sendStick();
 void clearStick();

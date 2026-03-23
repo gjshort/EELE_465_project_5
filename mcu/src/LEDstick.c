@@ -30,44 +30,6 @@ int color_state2 = 0;
 
 unsigned int LEDpot;
 
-// Initialize main clk to 16MHz
-void init_CLK() {
-
-    FRCTL0 = FRCTLPW | NWAITS_1;
-    __bis_SR_register(SCG0);
-
-    CSCTL3 = SELREF__REFOCLK;
-    CSCTL1 = DCORSEL_5;
-    CSCTL2 = FLLD_0 + 487;
-    __delay_cycles(3);
-
-    __bic_SR_register(SCG0);
-    CSCTL4 = SELMS__DCOCLKDIV | SELA__REFOCLK;
-
-}
-
-// Initialize SPI for blasting that LED Stick
-void init_SPI() {
-
-    // Set pin for SPI SIMO on UCA0
-    P1SEL0 |= BIT7;
-    P1DIR |= BIT7;
-
-    UCA0CTLW0 |= UCSWRST;           // enable software reset
-
-    UCA0CTLW0 &= ~UCCKPL;
-    UCA0CTLW0 &= ~UCCKPH;
-    UCA0CTLW0 |= UCMSB;             // configure to 3-pin SPI, master, tx MSB first
-    UCA0CTLW0 |= UCMST;
-    UCA0CTLW0 |= UCSYNC;
-
-    UCA0CTLW0 |= UCSSEL__SMCLK;     // prescale to 2.667 MHz
-    UCA0BRW = 6;
-
-    UCA0CTLW0 &= ~UCSWRST;          // take out of software reset
-
-}
-
 // Set the color for an individual pixel
 void setColor(u_int n, u_char g, u_char r, u_char b) {
 

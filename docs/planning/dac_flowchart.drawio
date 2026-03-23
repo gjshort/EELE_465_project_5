@@ -1,0 +1,76 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
+  <diagram name="Page-1" id="mFsxf2XWmrMID-OPniB2">
+    <mxGraphModel dx="1412" dy="959" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-1" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#d5e8d4;strokeColor=#82b366;size=0.2;fontStyle=1" value="&lt;span&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;Init&lt;/font&gt;&lt;/span&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;P3.3 for Chip Select&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;P1.5 for SCK (UCA0CLK)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;P1.7 for SIMO (UCA0)&amp;nbsp;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Other SPI configs.&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="180" x="50" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=24;fontStyle=1" value="DAC Flowchart" vertex="1">
+          <mxGeometry height="40" width="190" x="330" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-6" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-3" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fontStyle=1;fontSize=16;fillColor=#ffe6cc;strokeColor=#d79b00;" value="dac_write" vertex="1">
+          <mxGeometry height="60" width="100" x="387" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-4" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-11" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1" value="Assemble SPI frame into two&amp;nbsp;&lt;div&gt;8-bit packets&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="377" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-8" parent="1" style="shape=parallelogram;html=1;strokeWidth=2;perimeter=parallelogramPerimeter;whiteSpace=wrap;rounded=1;arcSize=12;size=0.23;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="8-bit value&lt;div&gt;for DAC&lt;/div&gt;" vertex="1">
+          <mxGeometry height="62" width="120" x="580" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-9" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-13" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1" value="Send CS low" vertex="1">
+          <mxGeometry height="50" width="120" x="377" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-15" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1" value="Load SPI Tx buffer with upper byte" vertex="1">
+          <mxGeometry height="50" width="120" x="377" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-17" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1" value="Wait for Tx&lt;div&gt;to finish&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="120" x="377" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-19" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1" value="Load SPI Tx buffer with lower byte" vertex="1">
+          <mxGeometry height="50" width="120" x="377" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-21" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1" value="Wait for Tx to finish" vertex="1">
+          <mxGeometry height="50" width="120" x="377" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1" value="Send CS high" vertex="1">
+          <mxGeometry height="50" width="120" x="377" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-22" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fontStyle=1;fontSize=16;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Return" vertex="1">
+          <mxGeometry height="60" width="100" x="387" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="eED8O1RHHeQWUTs8G0Zg-23" edge="1" parent="1" source="eED8O1RHHeQWUTs8G0Zg-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=3;" target="eED8O1RHHeQWUTs8G0Zg-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
