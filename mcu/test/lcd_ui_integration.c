@@ -75,7 +75,7 @@ int main(void)
     uint16_t lmt87_temp;
     ring_buffer temp_buf = {{0}, 0};    // Ring buffer of temps
     uint8_t temp_avg_window = 5;
-    float lmt87_temp_avg;
+    float lmt87_temp_avg = 0;
     char lmt87_temp_str[8] = {0};       // Avg. temp in ASCII
 
     // Slide pot.
