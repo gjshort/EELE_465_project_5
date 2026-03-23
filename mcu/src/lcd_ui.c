@@ -9,8 +9,7 @@
 
 // Field Offset Coordinates
 // See LCD Datasheet and LCD UI Plan doc
-static const uint8_t WINDOW_OFFSET_COL = 14;
-static const uint8_t WINDOW_OFFSET_ROW = 2;
+
 
 // Field Widths
 static const uint8_t PATTERN_FIELD_WIDTH = 12;
@@ -149,4 +148,24 @@ void lcd_ui_write_date_time(MCP7940N_time *rtc_time)
 
     LCD_write_string_here(TIME_DATE_OFFSET_COL, TIME_DATE_OFFSET_ROW, time_date_str);
 
+}
+
+/**
+ * Writes the current temperature averaging window to the LCD
+ * @param window_size - the number of past temps being averaged over
+ */
+void lcd_ui_write_window(uint8_t window_size)
+{
+    // UI Formatting
+    const uint8_t WINDOW_OFFSET_COL = 14;
+    const uint8_t WINDOW_OFFSET_ROW = 2;
+    const char *n_str = "N = ";
+
+    // Convert window_size to string
+    char win_size_str[16];
+    //itoa(window_size, win_size_str);
+
+    LCD_set_cursor(WINDOW_OFFSET_COL, WINDOW_OFFSET_ROW);
+    LCD_write_string(n_str);
+    //LCD_write_string(win_size_str);
 }

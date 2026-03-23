@@ -148,6 +148,7 @@ int main(void)
     lcd_ui_write_period(TB0CCR0 / (float)TB0_1_SEC);
     lcd_ui_write_temp(lmt87_temp_avg);
     lcd_ui_write_date_time(&rtc_time);
+    lcd_ui_write_window(temp_avg_window);
     
 
     while(true)
@@ -419,6 +420,7 @@ int main(void)
                     break;
                 case ID_WINDOW:
                     parse_uart_window_msg(uart_rx_msg_buf, &temp_avg_window);
+                    lcd_ui_write_window(temp_avg_window);
                     break;
                 case ID_ERR:
                     break;
