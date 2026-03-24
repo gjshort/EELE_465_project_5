@@ -92,7 +92,7 @@
                         </toolChain>
                     </folderInfo>
                     <sourceEntries>
-                        <entry excluding="test/lcd_ui_integration.c|test/LCD_Driver_Functionality_Demo.c|test/dac_test.c|test/lcd_ui_test.c|test/project_4_bring_up_test.c|src/main.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+                        <entry excluding="test/dac_lcd_contrast_integration.c|test/lcd_ui_integration.c|test/LCD_Driver_Functionality_Demo.c|test/dac_test.c|test/lcd_ui_test.c|test/project_4_bring_up_test.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
                     </sourceEntries>
                 </configuration>
             </storageModule>

@@ -88,6 +88,14 @@ void parse_uart_time_msg(char *buf, MCP7940N_time *rtc_time)
     rtc_time->year = DECtoBCD((uint8_t)atoi(token));
 }
 
+/**
+ * Parses a message containing the temperature averaging
+ * window size from UART
+ * @param buf - incoming UART message
+ * @param lcd_contrast - pointer to variable holding window size
+ * 
+ * Format - [id, ,{data}] --> Data = [1:16]
+ */
 void parse_uart_window_msg(char *buf, uint8_t *temp_avg_window)
 {
     char *token = strtok(buf + 2, "\r");
