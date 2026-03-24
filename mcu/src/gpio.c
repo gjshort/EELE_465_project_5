@@ -31,6 +31,21 @@ void init_bar_reset_button()
 }
 
 /**
+ * Inits P3.7 as a GPIO input
+ * Used for a button to change the color 
+ * of the LED_bar.
+ */
+void init_bar_color_button()
+{
+    P3SEL0 &= ~BIT7;    // Set to Digital IO
+    P3SEL1 &= ~BIT7;
+
+    P3DIR &= ~BIT7;     // Set as input
+    P3REN |= BIT7;      // Enable resistor
+    P3OUT &= ~BIT7;     // Pull down resistor
+}
+
+/**
  * Inits P3.6 as a GPIO input
  * Used for a button to change the state 
  * of the LED_bar. Either a new pattern
@@ -76,5 +91,6 @@ void init_gpio()
     init_heartbeat_led();
     init_bar_state_button();
     init_bar_reset_button();
+    init_bar_color_button();
     init_gpio_timers();
 }

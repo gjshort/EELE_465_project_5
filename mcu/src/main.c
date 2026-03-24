@@ -126,6 +126,7 @@ int main(void)
 
     // Buttons
     bool is_pattern_change_button_low = true;
+    bool is_color_change_button_low = true;
 
     // ------------- INIT MCU -----------------
     // Setup CLK
@@ -218,6 +219,21 @@ int main(void)
         
 
         // -------------- GPIO --------------------
+        // BUTTON - Change LED bar color
+        if((P3IN & BIT7) != 0 && is_color_change_button_low == true)
+        {
+            led_bar_change_color(&led_bar);
+            int i;
+            for (i = 5000; i > 0; i--) {}
+            is_color_change_button_low = false;
+        }
+        else if((P3IN & BIT7) == 0 && is_color_change_button_low == false)
+        {
+            is_color_change_button_low = true;
+            int i;
+            for (i = 5000; i > 0; i--) {}
+        }
+
         // BUTTON - Change Pattern displayed on LED bar
         if((P3IN & BIT6) != 0 && is_pattern_change_button_low == true)
         {
