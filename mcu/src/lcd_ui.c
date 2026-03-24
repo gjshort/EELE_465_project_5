@@ -163,9 +163,9 @@ void lcd_ui_write_window(uint8_t window_size)
 
     // Convert window_size to string
     char win_size_str[16];
-    //itoa(window_size, win_size_str);
+    ui8toa(window_size, win_size_str);
 
     LCD_set_cursor(WINDOW_OFFSET_COL, WINDOW_OFFSET_ROW);
     LCD_write_string(n_str);
-    //LCD_write_string(win_size_str);
+    LCD_write_string(win_size_str);
 }
