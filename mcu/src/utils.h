@@ -12,6 +12,7 @@
 #define ID_TIME 't'
 #define ID_WINDOW 'w'
 #define ID_TEMP 'c'
+#define ID_CONTRAST 'v'
 #define ID_ERR '!'
 
 extern const uint16_t TB1_500_MS;
@@ -40,6 +41,7 @@ typedef struct LED_TIME
 char parse_uart_msg(char*);
 void parse_uart_time_msg(char*, MCP7940N_time*);
 void parse_uart_window_msg(char*, uint8_t*);
+void parse_uart_contrast_msg(char*, uint8_t*);
 void pack_time_buffer(MCP7940N_time*, char*);
 void pack_temp_buffer(char*, char*);
 void uart_tx_msg_data(char*, uint8_t);

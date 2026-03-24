@@ -52,6 +52,8 @@ char parse_uart_msg(char *buf)
     case ID_WINDOW:
         return ID_WINDOW;
         break;
+    case ID_CONTRAST:
+        return ID_CONTRAST;
     default:
         return ID_ERR;
         break;
@@ -86,6 +88,14 @@ void parse_uart_time_msg(char *buf, MCP7940N_time *rtc_time)
     rtc_time->year = DECtoBCD((uint8_t)atoi(token));
 }
 
+/**
+ * Parses a message containing the temperature averaging
+ * window size from UART
+ * @param buf - incoming UART message
+ * @param lcd_contrast - pointer to variable holding window size
+ * 
+ * Format - [id, ,{data}] --> Data = [1:16]
+ */
 void parse_uart_window_msg(char *buf, uint8_t *temp_avg_window)
 {
     char *token = strtok(buf + 2, "\r");
@@ -96,6 +106,20 @@ void parse_uart_window_msg(char *buf, uint8_t *temp_avg_window)
     }
 
     *temp_avg_window = window;
+}
+
+/**
+ * Parses a message containing the LCD contrast from UART
+ * @param buf - incoming UART message
+ * @param lcd_contrast - pointer to variable holding contrast value
+ * 
+ * Format - [id, ,{data}] --> Data = [0:255]
+ */
+void parse_uart_contrast_msg(char *buf, uint8_t *lcd_contrast)
+{
+    char *token = strtok(buf + 2, "\r");
+    uint8_t contrast = (uint8_t)atoi(token);
+    *lcd_contrast = contrast;
 }
 
 /**
