@@ -48,10 +48,12 @@ static volatile I2C_MODE rtc_mode;
 static volatile bool write_to_rtc;      // Start write transaction
 static volatile bool read_from_rtc;     // Start read transaction
 
-// Half second counter for TB1
+// Counters for TB1
 static volatile uint8_t half_sec_cnt;
+static volatile uint8_t cactus_count;
 
 // Custom character for LCD UI
+static volatile bool cactus_dir_up;
 static volatile LCD_Custom_Chars lcd_ui_cactus;
 
 
@@ -77,7 +79,9 @@ int main(void)
     LEDpot = 0;
     temp_adc_val = 0;
     half_sec_cnt = 0;
-    lcd_ui_cactus = Custom_Dash_2;
+    cactus_count = 0;
+    cactus_dir_up = false;
+    lcd_ui_cactus = Custom_TinyCactus;
     update_cactus = true;
 
     // --------- Init locals ----------
@@ -165,7 +169,7 @@ int main(void)
     lcd_ui_write_window(temp_avg_window);
     
     // LCD Custom characters
-    LCD_load_multiple_chars(Customs, 4);
+    LCD_load_multiple_chars(Customs, 5);
     LCD_home();
     
 
@@ -174,11 +178,34 @@ int main(void)
         // -------------- CACTUS! -----------------
         if(update_cactus)
         {
-            lcd_ui_cactus++;
-            if(lcd_ui_cactus > Custom_Dash_2)
+            // Cactus moving upwards
+            if(cactus_dir_up)
             {
-                lcd_ui_cactus = Custom_Cactus;
+                // Cactus fully upright
+                if(lcd_ui_cactus == Custom_Cactus)
+                {
+                    cactus_dir_up = false;
+                    lcd_ui_cactus = Custom_TinyCactus;
+                }
+                else 
+                {
+                    lcd_ui_cactus--;
+                }
             }
+            else
+            {
+                // Cactus fully downward
+                if(lcd_ui_cactus == Custom_Cactus_down)
+                {
+                    cactus_dir_up = true;
+                    lcd_ui_cactus = Custom_TinyCactus_down;
+                }     
+                else 
+                {
+                    lcd_ui_cactus++;
+                }       
+            }
+            
             LCD_set_cursor(19, 0);
             LCD_type_char(lcd_ui_cactus);
             update_cactus = false;
@@ -512,13 +539,18 @@ __interrupt void ISR_TB1_CCR0(void)
 {
     TB1CCTL0 &= ~CCIFG;
 
+    cactus_count++;
+    if(cactus_count >= 3)
+    {
+        cactus_count = 0;
+        update_cactus = true;
+    }
+
     // Trigger every 0.5 seconds
     half_sec_cnt++;
     if(half_sec_cnt >= 10)
     {
         half_sec_cnt = 0;
-
-        update_cactus = true;
 
         P3OUT ^= BIT2;              // Toggle Heartbeat LED
 
