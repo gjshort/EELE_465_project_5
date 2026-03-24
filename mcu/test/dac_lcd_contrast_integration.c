@@ -486,7 +486,7 @@ int main(void)
                     lcd_ui_write_window(temp_avg_window);
                     break;
                 case ID_CONTRAST:
-                    //parse_uart_contrast_msg(uart_rx_msg_buf, &lcd_contrast);
+                    parse_uart_contrast_msg(uart_rx_msg_buf, &lcd_contrast);
                     dac_write(lcd_contrast);
                     break;
                 case ID_ERR:

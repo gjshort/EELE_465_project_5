@@ -101,6 +101,20 @@ void parse_uart_window_msg(char *buf, uint8_t *temp_avg_window)
 }
 
 /**
+ * Parses a message containing the LCD contrast from UART
+ * @param buf - incoming UART message
+ * @param lcd_contrast - pointer to variable holding contrast value
+ * 
+ * Format - [id, ,{data}] --> Data = [0:255]
+ */
+void parse_uart_contrast_msg(char *buf, uint8_t *lcd_contrast)
+{
+    char *token = strtok(buf + 2, "\r");
+    uint8_t contrast = (uint8_t)atoi(token);
+    *lcd_contrast = contrast;
+}
+
+/**
  * Pack the given buffer with the RTC time in ASCII
  * @param rtc_time - pointer to a defined struct for the RTC
  * @param buf - buffer the time message will be written to.
