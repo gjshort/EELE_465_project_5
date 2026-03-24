@@ -32,8 +32,11 @@ static volatile bool uart_txcpt_irq;
 static volatile bool uart_rx_irq;
 
 // Timers
-static volatile bool change_led_bar_seg = false;
-static volatile bool update_led_bar_pat_state = false;
+static volatile bool change_led_bar_seg;
+static volatile bool update_led_bar_pat_state;
+
+// Cactus Change
+static volatile bool update_cactus;
 
 // -------- Globals ----------
 // ADC
@@ -48,6 +51,9 @@ static volatile bool read_from_rtc;     // Start read transaction
 // Half second counter for TB1
 static volatile uint8_t half_sec_cnt;
 
+// Custom character for LCD UI
+static volatile LCD_Custom_Chars lcd_ui_cactus;
+
 
 int main(void)
 {
@@ -61,6 +67,8 @@ int main(void)
     is_temp_adc_done = false;
     start_slide_adc = false;
     is_slide_adc_done = false;
+    change_led_bar_seg = false;
+    update_led_bar_pat_state = false;
     i2c_rx_irq = false;
     i2c_tx_irq = false;
     uart_txcpt_irq = false;
@@ -69,6 +77,8 @@ int main(void)
     LEDpot = 0;
     temp_adc_val = 0;
     half_sec_cnt = 0;
+    lcd_ui_cactus = Custom_Dash_2;
+    update_cactus = true;
 
     // --------- Init locals ----------
     // Temp. sensor
@@ -143,18 +153,39 @@ int main(void)
 
     // Begin Displays
     clearStick();
+    LCD_cursor_off();
     LCD_clear();
+
+
+    // Initial LCD UI Write
     lcd_ui_write_pattern(led_bar_pattern.pattern_num);
     lcd_ui_write_period(TB0CCR0 / (float)TB0_1_SEC);
     lcd_ui_write_temp(lmt87_temp_avg);
     lcd_ui_write_date_time(&rtc_time);
     lcd_ui_write_window(temp_avg_window);
     
+    // LCD Custom characters
+    LCD_load_multiple_chars(Customs, 4);
+    LCD_home();
+    
 
     while(true)
     {
-        // -------------- GPIO --------------------
+        // -------------- CACTUS! -----------------
+        if(update_cactus)
+        {
+            lcd_ui_cactus++;
+            if(lcd_ui_cactus > Custom_Dash_2)
+            {
+                lcd_ui_cactus = Custom_Cactus;
+            }
+            LCD_set_cursor(19, 0);
+            LCD_type_char(lcd_ui_cactus);
+            update_cactus = false;
+        }
+        
 
+        // -------------- GPIO --------------------
         // BUTTON - Change Pattern displayed on LED bar
         if((P3IN & BIT6) != 0 && is_pattern_change_button_low == true)
         {
@@ -487,7 +518,10 @@ __interrupt void ISR_TB1_CCR0(void)
     {
         half_sec_cnt = 0;
 
+        update_cactus = true;
+
         P3OUT ^= BIT2;              // Toggle Heartbeat LED
+
         read_from_rtc = true;       // Read from RTC
         rtc_mode = I2C_READ;
 
