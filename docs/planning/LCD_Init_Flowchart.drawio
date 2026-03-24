@@ -1,0 +1,52 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Page-1" id="YI71kAa5JryYYHc1U6YA">
+    <mxGraphModel dx="1202" dy="757" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-8" edge="1" parent="1" source="hJKeeT-cGjO5bQMCXi2S-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="hJKeeT-cGjO5bQMCXi2S-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="LCD_Init_4bit()" vertex="1">
+          <mxGeometry height="70" width="150" x="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-9" edge="1" parent="1" source="hJKeeT-cGjO5bQMCXi2S-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="hJKeeT-cGjO5bQMCXi2S-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Set RS and E pin LOW" vertex="1">
+          <mxGeometry height="65" width="140" x="500" y="42.5" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-10" edge="1" parent="1" source="hJKeeT-cGjO5bQMCXi2S-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="hJKeeT-cGjO5bQMCXi2S-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Send 0x03 to LCD three times&lt;div&gt;(Force 8-bit)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="140" x="720" y="42.5" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-11" edge="1" parent="1" source="hJKeeT-cGjO5bQMCXi2S-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="hJKeeT-cGjO5bQMCXi2S-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Send 0x2 to LCD&lt;div&gt;(go into 4-bit mode)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="140" x="720" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-12" edge="1" parent="1" source="hJKeeT-cGjO5bQMCXi2S-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="hJKeeT-cGjO5bQMCXi2S-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Send 0x28 to LCD&lt;div&gt;(4-bit, 2 line, 5x8 font)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="140" x="720" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-15" edge="1" parent="1" source="hJKeeT-cGjO5bQMCXi2S-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="hJKeeT-cGjO5bQMCXi2S-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div&gt;Send startup commands&lt;/div&gt;&lt;div&gt;(Display ON, Curson On&lt;/div&gt;&lt;div&gt;Entry mode)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="140" x="720" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-13" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;strokeColor=#b85450;" value="D7-D4 as output&lt;div&gt;RS, E as output&lt;/div&gt;&lt;div&gt;R/W to GND&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="120" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="hJKeeT-cGjO5bQMCXi2S-14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Exit into main()" vertex="1">
+          <mxGeometry height="70" width="150" x="715" y="510" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -172,22 +172,6 @@ void LCD_init_4bit() {
     LCD_write_byte(0x06,0);        
 }
 
-// Initialize main clk to 16MHz, from project 4
-void init_CLK() {
-
-    FRCTL0 = FRCTLPW | NWAITS_1;
-        __bis_SR_register(SCG0);
-
-    CSCTL3 = SELREF__REFOCLK;
-          CSCTL1 = DCORSEL_5;
-       CSCTL2 = FLLD_0 + 487;
-           __delay_cycles(3);
-
-    __bic_SR_register(SCG0);
-    CSCTL4 = SELMS__DCOCLKDIV | SELA__REFOCLK;
-
-}
-
 // --------------------------------------------------------------- HELPER FUNCTIONALITY ------------------------------------------------------------ //
 
 /*** So like, we got functions that let's you do commands
@@ -310,7 +294,19 @@ const char Customs[8][8] = {
         0x04        // 0b00100
     },
 
-    // Custom #1: Dash, see bit image below
+    // Custom #1: Tiny cactus
+    {
+        0x00,       // 0b00000
+        0x00,       // 0b00000
+        0x14,       // 0b10100
+        0x15,       // 0b10101
+        0x1D,       // 0b11101
+        0x07,       // 0b00111
+        0x04,       // 0b00100
+        0x00        // 0b00000
+    },
+
+    // Custom #2: Dash, see bit image below
     {
         0x00,       // 0b00000
         0x00,       // 0b00000
@@ -319,10 +315,22 @@ const char Customs[8][8] = {
         0x00,       // 0b00000
         0x00,       // 0b00000
         0x00,       // 0b00000
-        0x00,       // 0b00000
+        0x00        // 0b00000
     },
 
-    // Custom #2: Upside down cactus
+    // Custom #3: Tiny upside down cactus
+    {
+        0x00,       // 0b00000
+        0x04,       // 0b00100
+        0x07,       // 0b00111
+        0x1D,       // 0b11101
+        0x15,       // 0b10101
+        0x14,       // 0b10100
+        0x00,       // 0b00000
+        0x00        // 0b00000
+    },
+
+    // Custom #4: Upside down cactus
     {
 
         0x04,       // 0b00100
@@ -332,10 +340,11 @@ const char Customs[8][8] = {
         0x01D,      // 0b11101
         0x015,      // 0b10101
         0x014,      // 0b10100
-        0x04,       // 0b00100
+        0x04        // 0b00100
 
     }
 
+    
     // Here you would make more... up to 8 and update enum struct in header file accordingly.
     // ...
 

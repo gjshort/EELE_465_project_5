@@ -36,9 +36,11 @@ typedef struct {
 // enum struct for storing custom char names to CGRAM address 0 - 7
 typedef enum {
 
-    Custom_Cactus      = 0,
-    Custom_Dash        = 1,
-    Custom_Cactus_down = 2
+    Custom_Cactus           = 0,
+    Custom_TinyCactus       = 1,
+    Custom_Dash             = 2,
+    Custom_TinyCactus_down  = 3,
+    Custom_Cactus_down      = 4
     // ...
 
 } LCD_Custom_Chars;
@@ -55,7 +57,6 @@ void LCD_write_bus(uint8_t nibble);
 void LCD_write_init_nibble(uint8_t nibble);
 void LCD_write_byte(uint8_t data, uint8_t rs);
 void LCD_init_4bit();
-void init_CLK();
 static void LCD_cmd(uint8_t cmd);
 void LCD_clear();
 void LCD_home();

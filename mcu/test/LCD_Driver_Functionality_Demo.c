@@ -27,6 +27,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "LCD_Driver.h"
+#include "utils.h"
 
 
 int main(void)
@@ -42,7 +43,7 @@ int main(void)
          LCD_clear();
 
     // Load custom chars into CGRAM
-    LCD_load_multiple_chars(Customs, 3);
+    LCD_load_multiple_chars(Customs, 5);
     LCD_home();
 
     // Disable low-power mode
@@ -116,19 +117,36 @@ int main(void)
 
                     LCD_set_cursor(19, 0);
              LCD_type_char(Custom_Cactus);
-                  __delay_cycles(8000000);
+                  __delay_cycles(2400000);
+
+                    LCD_set_cursor(19, 0);
+             LCD_type_char(Custom_TinyCactus);
+                  __delay_cycles(2400000);
 
                     LCD_set_cursor(19, 0);
                LCD_type_char(Custom_Dash);
-                  __delay_cycles(8000000);
+                  __delay_cycles(2400000);
+
+                    LCD_set_cursor(19, 0);
+             LCD_type_char(Custom_TinyCactus_down);
+                  __delay_cycles(2400000);
 
                     LCD_set_cursor(19, 0);
         LCD_type_char(Custom_Cactus_down);
-                  __delay_cycles(8000000);
+                  __delay_cycles(2400000);
                     LCD_set_cursor(19, 0);
 
+                    LCD_set_cursor(19, 0);
+             LCD_type_char(Custom_TinyCactus_down);
+                  __delay_cycles(2400000);
+
+                    LCD_set_cursor(19, 0);
                LCD_type_char(Custom_Dash);
-                  __delay_cycles(8000000);
+                  __delay_cycles(2400000);
+
+                    LCD_set_cursor(19, 0);
+             LCD_type_char(Custom_TinyCactus);
+                  __delay_cycles(2400000);
 
     }
 
