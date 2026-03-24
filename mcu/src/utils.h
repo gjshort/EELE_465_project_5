@@ -12,6 +12,7 @@
 #define ID_TIME 't'
 #define ID_WINDOW 'w'
 #define ID_TEMP 'c'
+#define ID_CONTRAST 'v'
 #define ID_ERR '!'
 
 extern const uint16_t TB1_500_MS;

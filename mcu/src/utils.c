@@ -52,6 +52,8 @@ char parse_uart_msg(char *buf)
     case ID_WINDOW:
         return ID_WINDOW;
         break;
+    case ID_CONTRAST:
+        return ID_CONTRAST;
     default:
         return ID_ERR;
         break;
